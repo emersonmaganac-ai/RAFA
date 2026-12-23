@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#111318" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Moto Rescate: Taller de Motos "RAFA"</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="arcade-shell">
+    <!-- Top Branding Bar -->
+    <header class="top-bar">
+      <div class="brand-badge">
+        <div class="brand-logo-box">
+          <img src="assets/rafa-logo.png" alt="Logo Taller de Motos RAFA" class="brand-logo-img" />
+        </div>
+        <div>
+          <h1>TALLER DE MOTOS <span class="brand-accent">"RAFA"</span></h1>
+          <p class="brand-sub">¡Llega al taller antes de la descompostura total!</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button id="btn-autogas" class="icon-btn autogas-btn" title="Auto-acelerar (ideal para celular)" aria-label="Alternar auto-acelerar" aria-pressed="false">🅰️</button>
+        <button id="btn-fullscreen" class="icon-btn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+        <button id="btn-sound" class="icon-btn" title="Sonido (M)" aria-label="Alternar sonido">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="Pausa (P)" aria-label="Pausar juego">⏸️</button>
+      </div>
+    </header>
+
+    <!-- Mechanical Dashboard HUD -->
+    <section class="hud-panel" aria-label="Tablero de la moto">
+      <div class="hud-gauges">
+        <div class="gauge" id="gauge-fuel">
+          <div class="gauge-header">
+            <span class="gauge-icon">⛽</span>
+            <span class="gauge-label">GASOLINA</span>
+            <span class="gauge-val" id="val-fuel">100%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill fuel-fill" id="bar-fuel" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="gauge" id="gauge-oil">
+          <div class="gauge-header">
+            <span class="gauge-icon">🛢️</span>
+            <span class="gauge-label">ACEITE</span>
+            <span class="gauge-val" id="val-oil">100%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill oil-fill" id="bar-oil" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="gauge" id="gauge-chain">
+          <div class="gauge-header">
+            <span class="gauge-icon">⛓️</span>
+            <span class="gauge-label">CADENA</span>
+            <span class="gauge-val" id="val-chain">100%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill chain-fill" id="bar-chain" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="gauge" id="gauge-piston">
+          <div class="gauge-header">
+            <span class="gauge-icon">🔩</span>
+            <span class="gauge-label">PISTÓN</span>
+            <span class="gauge-val" id="val-piston">100%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill piston-fill" id="bar-piston" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-meta">
+        <div class="meta-box">
+          <span class="meta-label">VELOCIDAD</span>
+          <span class="meta-value" id="hud-speed">0 <small>km/h</small></span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">TIEMPO</span>
+          <span class="meta-value" id="hud-time">00:00.0</span>
+        </div>
+        <div class="meta-box route-progress-box">
+          <div class="progress-header">
+            <span class="meta-label" id="hud-route-name">RUTA 1 · AV. CENTRAL</span>
+            <span class="meta-distance" id="hud-distance">1200m al Taller</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="bar-progress" style="width: 0%"></div>
+            <span class="progress-bike" id="progress-bike" style="left: 0%">🏍️</span>
+            <span class="progress-goal" title="Taller RAFA">🏁🔧</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Stage -->
+    <main class="stage-wrapper">
+      <canvas id="game-canvas" width="960" height="500"></canvas>
+
+      <!-- Title / Route Select Overlay -->
+      <div class="overlay active" id="overlay-start">
+        <div class="modal-card start-card">
+          <div class="start-logo-wrap">
+            <img src="assets/rafa-logo.png" alt="Logo RAFA" class="start-logo-img" />
+          </div>
+          <div class="workshop-ribbon">SERVICIO EXPRESS · MOTOCICLETAS</div>
+          <h2 class="game-title">EXCITE <span class="highlight">RAFA</span></h2>
+          <p class="subtitle">
+            Tu moto se está descomponiendo en pleno camino. ¡Salta rampas, esquiva baches y recoge refacciones para llegar vivo al <strong>Taller de Motos "RAFA"</strong>!
+          </p>
+
+          <div class="items-legend">
+            <div class="legend-item"><span class="pill fuel">⛽</span> <strong>Bidón de Gasolina</strong><small>Recarga combustible</small></div>
+            <div class="legend-item"><span class="pill oil">🛢️</span> <strong>Botella de Aceite</strong><small>Lubrica y enfría</small></div>
+            <div class="legend-item"><span class="pill chain">⛓️</span> <strong>Cadena de Tracción</strong><small>Evita que se rompa</small></div>
+            <div class="legend-item"><span class="pill piston">🔩</span> <strong>Pistón Nuevo</strong><small>Recupera compresión</small></div>
+            <div class="legend-item"><span class="pill rafa">🔧</span> <strong>Llave "RAFA"</strong><small>Repara todo +25%</small></div>
+          </div>
+
+          <div class="route-selector">
+            <span class="selector-title">ELIGE TU RUTA AL TALLER:</span>
+            <div class="route-buttons" id="route-buttons">
+              <button class="route-btn selected" data-route="0">
+                <strong>Ruta 1: Av. Central</strong>
+                <small>1,200 m · Día · Desgaste normal</small>
+              </button>
+              <button class="route-btn" data-route="1">
+                <strong>Ruta 2: Carretera Vieja</strong>
+                <small>1,700 m · Atardecer · Más baches</small>
+              </button>
+              <button class="route-btn" data-route="2">
+                <strong>Ruta 3: Nocturna Express</strong>
+                <small>2,200 m · Noche · Desgaste extremo</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="controls-strip desktop-controls-hint">
+            <span><kbd>↑</kbd><kbd>↓</kbd> o <kbd>W</kbd><kbd>S</kbd> Carril</span>
+            <span><kbd>→</kbd> o <kbd>D</kbd> Acelerar</span>
+            <span><kbd>Espacio</kbd> / <kbd>Shift</kbd> Turbo</span>
+            <span><kbd>←</kbd> / <kbd>→</kbd> Caballito y equilibrio en el aire</span>
+          </div>
+
+          <div class="controls-strip mobile-controls-hint">
+            <span>👆 <strong>▲ / ▼</strong> o desliza en pista: Cambiar carril</span>
+            <span>⚡ <strong>GAS / TURBO</strong>: Acelerar</span>
+            <span>🏍️ <strong>CABALLITO</strong>: Saltar baches y equilibrar</span>
+          </div>
+
+          <button id="btn-start" class="primary-btn">¡ARRANCAR RUMBO AL TALLER!</button>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="overlay" id="overlay-pause">
+        <div class="modal-card compact-card">
+          <h2>⏸️ PAUSA EN EL CAMINO</h2>
+          <p>Aprovecha para revisar tus indicadores antes de seguir.</p>
+          <div class="btn-row">
+            <button id="btn-resume" class="primary-btn">Continuar</button>
+            <button id="btn-restart-pause" class="secondary-btn">Reiniciar Ruta</button>
+            <button id="btn-menu-pause" class="ghost-btn">Menú Principal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breakdown (Game Over) Overlay -->
+      <div class="overlay" id="overlay-gameover">
+        <div class="modal-card gameover-card">
+          <div class="alert-badge" id="fail-badge">💥 DESCOMPOSTURA TOTAL</div>
+          <h2 id="fail-title">¡TU MOTO SE QUEDÓ TIRADA!</h2>
+          <p class="fail-reason" id="fail-reason">Te quedaste sin gasolina antes de llegar.</p>
+          <div class="stats-grid" id="fail-stats"></div>
+          <p class="rafa-quote" id="fail-quote">"¡No pasa nada, compa! Ahí va la Grúa del Taller RAFA por ti."</p>
+          <div class="btn-row">
+            <button id="btn-retry" class="primary-btn">🔄 Intentar de Nuevo</button>
+            <button id="btn-menu-fail" class="secondary-btn">Cambiar Ruta</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory (Reached Taller RAFA) Overlay -->
+      <div class="overlay" id="overlay-victory">
+        <div class="modal-card victory-card">
+          <div class="victory-header-strip">
+            <img src="assets/rafa-logo.png" alt="Logo Taller RAFA" class="victory-mini-logo" />
+            <div class="victory-badge">🏁 ¡LLEGASTE AL TALLER DE MOTOS "RAFA"!</div>
+          </div>
+
+          <div class="rafa-greeting-box">
+            <div class="rafa-avatar-frame">
+              <img src="assets/rafa-portrait.png" alt="Rafa - Mecánico" class="rafa-avatar-img" id="rafa-portrait-img" />
+              <span class="rafa-name-tag">RAFA</span>
+            </div>
+            <div class="rafa-speech-bubble">
+              <p class="rafa-main-line">“¿Qué tranza carnal? ¿Qué le vamos a hacer a tu moto?”</p>
+              <p class="rafa-sub-line" id="victory-quote">Déjala en el elevador y ahorita la dejamos al cien.</p>
+            </div>
+          </div>
+
+          <div class="grade-row">
+            <div class="grade-circle" id="victory-grade">A</div>
+            <div class="grade-text">
+              <h2 id="victory-title">¡MOTO SALVADA A TIEMPO!</h2>
+              <p class="service-diagnosis" id="victory-diagnosis">Servicio sugerido: Revisión general y afinación.</p>
+            </div>
+          </div>
+          <div class="stats-grid" id="victory-stats"></div>
+          <div class="btn-row">
+            <button id="btn-next-route" class="primary-btn">Siguiente Ruta →</button>
+            <button id="btn-replay-win" class="secondary-btn">Repetir Ruta</button>
+            <button id="btn-menu-win" class="ghost-btn">Menú</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Touch / On-screen Controls for Mobile (Multi-touch enabled) -->
+    <section class="touch-controls" id="touch-controls" aria-label="Controles táctiles">
+      <div class="touch-left-pad">
+        <div class="dpad-vertical" id="dpad-vertical">
+          <button class="touch-btn lane-btn" data-key="up" aria-label="Carril arriba">
+            <span class="t-icon">▲</span>
+            <small>SUBIR</small>
+          </button>
+          <button class="touch-btn lane-btn" data-key="down" aria-label="Carril abajo">
+            <span class="t-icon">▼</span>
+            <small>BAJAR</small>
+          </button>
+        </div>
+        <button class="touch-btn wheelie-btn" data-key="left" aria-label="Caballito o nariz arriba">
+          <span class="t-icon">🏍️</span>
+          <small>CABALLITO</small>
+        </button>
+      </div>
+
+      <div class="touch-center-strip">
+        <button class="autogas-pill" id="pill-autogas" type="button" aria-pressed="false">
+          <span>AUTO-GAS</span>
+          <strong id="pill-autogas-state">OFF</strong>
+        </button>
+      </div>
+
+      <div class="touch-right-pad">
+        <button class="touch-btn tilt-down-btn" data-key="airDown" aria-label="Inclinar nariz abajo en el aire">
+          <span class="t-icon">↘️</span>
+          <small>NIVELAR</small>
+        </button>
+        <button class="touch-btn gas-btn" data-key="gas" aria-label="Acelerar">
+          <span class="t-icon">⚡</span>
+          <small>GAS</small>
+        </button>
+        <button class="touch-btn turbo-btn" data-key="turbo" aria-label="Turbo">
+          <span class="t-icon">🔥</span>
+          <small>TURBO</small>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <span class="footer-tip">💡 Tip de Rafa: Haz <strong>caballito</strong> sobre baches y charcos para cuidar la cadena, y aterriza nivelado tras cada rampa.</span>
+      <span id="best-record">Mejor tiempo: --</span>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
